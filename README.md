@@ -16,7 +16,7 @@
 
 ### 诸子百家阅读页
 
-[《庄子》内篇七篇](https://chrunge.github.io/Zhuzibaijia/)和[《论语》二十篇](https://chrunge.github.io/Zhuzibaijia/lunyu/)的页面、插图和校对数据由 [Zhuzibaijia](https://github.com/Chrunge/Zhuzibaijia) 仓库维护。博客发布时按[工作流](.github/workflows/jekyll-gh-pages.yml)指定的提交读取 `site/` 并放入站点的 `Zhuzibaijia/`。本地只预览博客时，导航链接打开已发布的阅读页。《论语》的[陈蔡问对](https://chrunge.github.io/Zhuzibaijia/lunyu/#chen-cai)可从《卫灵公》15.1 课后扩展进入。
+[《庄子》内篇七篇](https://chrunge.github.io/Zhuzibaijia/)和[《论语》二十篇](https://chrunge.github.io/Zhuzibaijia/lunyu/)的页面、插图和校对数据由 [Zhuzibaijia](https://github.com/Chrunge/Zhuzibaijia) 仓库维护。博客发布时按[工作流](.github/workflows/jekyll-gh-pages.yml)指定的提交读取 `site/` 并放入站点的 `Zhuzibaijia/`。本地只预览博客时，导航链接打开已发布的阅读页。《论语》的[陈蔡问对](https://chrunge.github.io/Zhuzibaijia/lunyu/#chen-cai)可从《卫灵公》15.1 的延伸阅读进入。
 
 更新书稿后，先验收并推送阅读页仓库，再更新博客工作流中“读取庄子阅读页”的 `ref`。两者共用博客的 Pages 发布任务。
 
