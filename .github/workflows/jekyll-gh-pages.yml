@@ -71,7 +71,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Chrunge/Zhuzibaijia
-          ref: d0dafedfd8bc2b03fdc5d9c943afe3ac4aba085c
+          ref: 35e17e42624ca25bf6041a0188c929277d2774e5
           persist-credentials: false
           path: _zhuangzi
           sparse-checkout: site
