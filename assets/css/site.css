@@ -1155,3 +1155,12 @@ input {
     min-width: 50px
 }
 }
+
+@media (max-width:360px) {
+  .site-header nav {
+    gap: 1px
+  }
+  .site-header nav a {
+    padding-inline: 8px
+  }
+}
