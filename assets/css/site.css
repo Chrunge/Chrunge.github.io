@@ -1156,7 +1156,7 @@ input {
 }
 }
 
-@media (min-width:1001px) and (max-width:1120px) {
+@media (min-width:641px) and (max-width:760px), (min-width:1001px) and (max-width:1120px) {
   .site-header nav a {
     padding-inline: 7px
   }
@@ -1165,11 +1165,18 @@ input {
 @media (max-width:640px) {
   .site-header nav {
     display: grid;
-    grid-template-columns: 1fr 1fr 1.65fr 1.4fr 1fr;
+    grid-template-columns: repeat(18,minmax(0,1fr));
     gap: 0 2px
   }
   .site-header nav a {
+    grid-column: span 3;
     text-align: center;
     padding: 6px 0
+  }
+  .site-header nav a[href$="/Chinese-Dynasty-Timeline/"] {
+    grid-column: span 5
+  }
+  .site-header nav a[href$="/Chinese-Dynasty-Map-Timeline/"] {
+    grid-column: span 4
   }
 }

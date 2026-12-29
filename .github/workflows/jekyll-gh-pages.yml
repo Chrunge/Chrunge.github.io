@@ -67,25 +67,27 @@ jobs:
           npm ci --prefix tests --ignore-scripts --no-audit --no-fund
           node tests/node_modules/playwright/cli.js install --with-deps chromium
           node tests/reading.cjs _site
-      - name: 读取庄子与论语阅读页
+      - name: 读取诸子百家阅读页
         uses: actions/checkout@v4
         with:
           repository: Chrunge/Zhuzibaijia
-          ref: 8f1916fa2de7774e778b72161c5b57b1523f341b
+          ref: 5ffcea22385b7e243d98ced238b5d23924ae22df
           persist-credentials: false
           path: _readers
           sparse-checkout: site
-      - name: 校验两书的阅读资源与首页入口
+      - name: 校验三书的阅读资源与首页入口
         run: |
           test ! -e _site/Zhuzibaijia
-          for file in index.html book.js zhuangzi.js reader.js reader.css landscape.webp butterfly.svg serif.woff OFL.txt \
-                      lunyu/index.html lunyu/book.js lunyu/lunyu.js lunyu/lunyu.css lunyu/bamboo.svg lunyu/serif.woff lunyu/OFL.txt; do
+          for file in index.html book.js zhuangzi.js reader.js journeys.js journey-reader.js reader.css landscape.webp butterfly.svg serif.woff OFL.txt \
+                      lunyu/index.html lunyu/book.js lunyu/lunyu.js lunyu/lunyu.css lunyu/bamboo.svg lunyu/serif.woff lunyu/OFL.txt \
+                      daodejing/index.html daodejing/book.js daodejing/daodejing.js daodejing/water.svg; do
             test -s "_readers/site/$file"
           done
-          for script in _readers/site/*.js _readers/site/lunyu/*.js; do node --check "$script"; done
+          for script in _readers/site/*.js _readers/site/lunyu/*.js _readers/site/daodejing/*.js; do node --check "$script"; done
           cp -R _readers/site _site/Zhuzibaijia
           grep -Fq 'href="https://chrunge.github.io/Zhuzibaijia/"' _site/index.html
           grep -Fq 'href="https://chrunge.github.io/Zhuzibaijia/lunyu/"' _site/index.html
+          grep -Fq 'href="https://chrunge.github.io/Zhuzibaijia/daodejing/"' _site/index.html
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
   deploy:
